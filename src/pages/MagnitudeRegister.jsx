@@ -171,7 +171,7 @@ const EVENT_OPEN = {
    open/closed is set in EVENT_OPEN above)
 */
 
-const EVENT_DATE = '30 NOV - 05 DEC 26'
+const EVENT_DATE = '30 NOV - 08 DEC 26'
 const PRIZE = 'Trophies & Certificates'
 
 const BASE_EVENTS = [
@@ -185,7 +185,7 @@ const BASE_EVENTS = [
   //{ id: 'soundscape', name: 'Soundscape (Instrumental)', group: 'Lifestyle', category: 'Lifestyle (Music)', desc: 'A music competition where participants create and perform original compositions or arrangements.', min: 1, max: 10 },
   //{ id: 'dance-crew-showcase', name: 'Dance Crew Showcase', group: 'Lifestyle', category: 'Lifestyle (Dance)', desc: 'A dance competition where teams perform synchronized routines to showcase rhythm, coordination, and creativity.', min: 2, max: 10 },
   { id: 'spike-showdown', name: 'Spike Showdown (Valorant)', group: 'eSports', category: 'eSports', desc: 'A thrilling Valorant 5v5 tournament testing strategy, teamwork, and reflexes.', min: 5, max: 5, extra: { label: 'Riot ID', placeholder: 'Name#TAG' } },
-  { id: 'bgmi', name: 'Battleground Magnitude Series (BGMI)', group: 'eSports', category: 'eSports', desc: 'A competitive BGMI tournament where squads battle for glory.', min: 4, max: 4, extra: { label: 'BGMI Character ID', placeholder: 'e.g. 5123456789' } },
+  { id: 'bgmi', name: 'Battleground Magnitude Series (BGMI)', group: 'eSports', category: 'eSports', desc: 'A competitive BGMI tournament where squads battle for glory.', min: 1, max: 4, extra: { label: 'BGMI Character ID', placeholder: 'e.g. 5123456789' } },
   { id: 'free-fire', name: 'Free Fire Magnitude Series', group: 'eSports', category: 'eSports', desc: 'A competitive Free fire tournament where squads battle for glory.', min: 1, max: 4, extra: { label: 'BGMI Character ID', placeholder: 'e.g. 5123456789' } },
   { id: 'kitchen-king', name: "LPU's Kitchen King", group: 'Management', category: 'Management (Cooking)', desc: 'A live cooking contest testing culinary skills, creativity, and presentation.', min: 1, max: 2 },
   //{ id: 'arm-face-off', name: 'Arm Face-Off', group: 'Sports', category: 'Sports', desc: 'An arm wrestling competition focusing on strength and endurance.', min: 1, max: 1 },

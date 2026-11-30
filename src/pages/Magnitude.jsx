@@ -14,9 +14,9 @@ const EDITION = '26' // shows as "Magnitude 26"
 const ABOUT_IMAGE = '' // optional, e.g. '/images/magnitude-7.jpg'. Leave '' to hide.
 const STATS = [
   { value: 3, suffix: '', label: 'Days of innovation' },
-  { value: 50, suffix: '+', label: 'Events & competitions' },
+  { value: 10, suffix: '+', label: 'Events & competitions' },
   { value: 1000, suffix: '+', label: 'Participants' },
-  { value: 25, suffix: '+', label: 'Categories' },
+  { value: 10, suffix: '+', label: 'Categories' },
 ]
 
 /* purple gradient used on the stat numbers: change the colours to taste */
