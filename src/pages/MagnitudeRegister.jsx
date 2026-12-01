@@ -194,7 +194,7 @@ const BASE_EVENTS = [
   //{ id: 'brushstroke', name: 'Brushstroke', group: 'Fine Arts', category: 'Fine Arts', desc: "A live drawing competition based on the theme 'Nature's Splendor'.", min: 1, max: 1 },
   //{ id: 'mehandi-art', name: 'Mehandi Art', group: 'Fine Arts', category: 'Fine Arts', desc: 'A traditional Mehandi competition celebrating artistry and precision in design.', min: 1, max: 1 },
   //{ id: 'startup-spotlight', name: 'Startup Spotlight', group: 'Entrepreneurship', category: 'Entrepreneurship', desc: 'A startup pitch competition where participants present innovative business ideas.', min: 1, max: 5 },
-  { id: 'poetry-slam', name: 'Stand-Up', group: 'Literary & Theatre', category: 'Literary', desc: 'A poetry performance competition where participants express emotions through powerful verses.', min: 1, max: 1 },
+  { id: 'poetry-slam', name: 'Stand-Up', group: 'Literary & Theatre', category: 'Literary', desc: 'One mic, one spotlight, zero mercy: bring your best jokes and make the crowd lose it.', min: 1, max: 1 },
   //{ id: 'one act play', name: 'One Act Play', group: 'Literary & Theatre', category: 'Theatre', desc: 'A one-act play competition testing acting, storytelling, and stage performance.', min: 1, max: 1 },
   { id: 'news-debate', name: 'The News Debate', group: 'Literary & Theatre', category: 'Literary', desc: 'A debate competition where participants discuss contemporary issues with logic and confidence.', min: 1, max: 1 },
 
