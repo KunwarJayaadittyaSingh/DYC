@@ -29,89 +29,91 @@ const C = { ...EV, ...MAGNITUDE_FORM }
   Leave '' empty and the card shows "Rulebook soon".
 */
 
+// One rulebook for the whole fest. Change it here and every event updates.
+const MAGNITUDE_RULEBOOK = '/rulebooks/magnitude-2026-rulebook.pdf'
+
 const EVENT_ASSETS = {
   'paridhan': {
     image: '/images/magnitude/events/paridhan.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'free-fire': {
     image: '/images/magnitude/events/free-fire.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'open-mic': {
     image: '/images/magnitude/events/open-mic.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'spike-showdown': {
     image: '/images/magnitude/events/spike-showdown.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'bgmi': {
     image: '/images/magnitude/events/bgmi.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'kitchen-king': {
     image: '/images/magnitude/events/kitchen-king.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'rush-to-roadies': {
     image: '/images/magnitude/events/rush-to-roadies.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'mehandi-art': {
     image: '/images/magnitude/events/mehandi-art.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'voice of-magnitude': {
     image: '/images/magnitude/events/voice-of-magnitude.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'poetry-slam': {
     image: '/images/magnitude/events/poetry-slam.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'first-act': {
     image: '/images/magnitude/events/first-act.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'news-debate': {
     image: '/images/magnitude/events/news-debate.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'step-sync': {
     image: '/images/magnitude/events/step-sync.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'dance-crew-showcase': {
     image: '/images/magnitude/events/dance-crew-showcase.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'soundscape': {
     image: '/images/magnitude/events/soundscape.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'mag gala': {
     image: '/images/magnitude/events/mag-gala.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'one act play': {
     image: '/images/magnitude/events/one-act-play.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'group choir & ensemble showcase': {
     image: '/images/magnitude/events/group-choir-ensemble-showcase.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'nukkad-natak': {
     image: '/images/magnitude/events/nukkad-natak.jpg',
-    rulebook: '',
+    rulebook: MAGNITUDE_RULEBOOK,
   },
   'other': {
     image: '/images/magnitude/events/other.jpg',
-    rulebook: '',
-  }
+    rulebook: MAGNITUDE_RULEBOOK,
+  },
 }
-
 /* ──────────────────────────────────────────────────────────────
    ★ OPEN / CLOSE EACH EVENT HERE ★     true = open, false = closed
    ──────────────────────────────────────────────────────────────
