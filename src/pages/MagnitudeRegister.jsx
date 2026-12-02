@@ -175,13 +175,13 @@ const EVENT_DATE = '30 NOV - 08 DEC 26'
 const PRIZE = 'Trophies & Certificates'
 
 const BASE_EVENTS = [
-  { id: 'paridhan', name: 'Paridhan', group: 'Lifestyle', category: 'Lifestyle (Group Fashion)', desc: 'A group fashion showcase featuring coordinated themes, creativity, and style synchronization.', min: 4, max: 15 },
+  { id: 'paridhan', name: 'Paridhan', group: 'Lifestyle', category: 'Lifestyle (Group Fashion)', desc: 'A group fashion showcase featuring coordinated themes, creativity, and style synchronization.', min: 4, max: 20 },
   //{ id: 'mag gala', name: 'Magnitude Gala', group: 'Lifestyle', category: 'Lifestyle (Fashion Show)', desc: 'A glamorous fashion show where participants showcase their style, confidence, and stage presence.', min: 1, max: 1 },
   //{ id: 'frame-focus', name: 'Frame & Focus', group: 'Media & Production', category: 'Media & Production (Photography)', desc: 'A photography contest based on a given theme testing creativity and composition.', min: 1, max: 1 },
   //{ id: 'open-mic', name: 'Open Mic', group: 'Literary & Theatre', category: 'Literary & Theatre', desc: 'A platform for storytelling, poetry, and stand-up performances celebrating creativity and expression.', min: 1, max: 3 },
   //{ id: 'nukkad-natak', name: 'Nukkad Natak', group: 'Literary & Theatre', category: 'Literary & Theatre (Street Play)', desc: 'A street play competition where teams perform socially relevant skits with impactful messages.', min: 1, max: 10 },
-  { id: 'step-sync', name: 'Naachnama', group: 'Lifestyle', category: 'Lifestyle (Dance)', desc: 'A dance competition where teams perform synchronized routines to showcase rhythm, coordination, and creativity.', min: 1, max: 8 },
-  { id: 'voice of-magnitude', name: 'Saarang', group: 'Lifestyle', category: 'Lifestyle (Singing)', desc: 'A singing competition where participants showcase their vocal talent and musicality.', min: 1, max: 1 },
+  { id: 'step-sync', name: 'Naachnama', group: 'Lifestyle', category: 'Lifestyle (Dance)', desc: 'A dance competition where teams perform synchronized routines to showcase rhythm, coordination, and creativity.', min: 1, max: 10 },
+  { id: 'voice of-magnitude', name: 'Saarang', group: 'Lifestyle', category: 'Lifestyle (Singing)', desc: 'A singing competition where participants showcase their vocal talent and musicality.', min: 1, max: 10 },
   //{ id: 'soundscape', name: 'Soundscape (Instrumental)', group: 'Lifestyle', category: 'Lifestyle (Music)', desc: 'A music competition where participants create and perform original compositions or arrangements.', min: 1, max: 10 },
   //{ id: 'dance-crew-showcase', name: 'Dance Crew Showcase', group: 'Lifestyle', category: 'Lifestyle (Dance)', desc: 'A dance competition where teams perform synchronized routines to showcase rhythm, coordination, and creativity.', min: 2, max: 10 },
   { id: 'spike-showdown', name: 'Spike Showdown (Valorant)', group: 'eSports', category: 'eSports', desc: 'A thrilling Valorant 5v5 tournament testing strategy, teamwork, and reflexes.', min: 5, max: 5, extra: { label: 'Riot ID', placeholder: 'Name#TAG' } },

@@ -6,7 +6,7 @@ import { REGISTRATIONS, POPUP, getStatus } from '../data/registrations'
 const INTERVAL_MS = 15000 // popup appears again this long after it was closed (15 seconds)
 const ONLY_EVENT = '/magnitude' // which event the popup is for (its path in registrations.js)
 
-// How many times the popup may appear per person. 1 = only once, 3 = three times, 0 = unlimited
+// How many times the popup may appear per person. 1 = only once, 3 = three times,...etc, 0 = unlimited
 const MAX_SHOWS = 3
 
 // How long the "already shown" memory lasts:
