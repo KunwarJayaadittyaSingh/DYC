@@ -175,7 +175,7 @@ const EVENT_DATE = '30 NOV - 08 DEC 26'
 const PRIZE = 'Trophies & Certificates'
 
 const BASE_EVENTS = [
-  { id: 'paridhan', name: 'Paridhan', group: 'Lifestyle', category: 'Lifestyle (Group Fashion)', desc: 'A group fashion showcase featuring coordinated themes, creativity, and style synchronization.', min: 4, max: 20 },
+  { id: 'paridhan', name: 'Paridhan', group: 'Lifestyle', category: 'Lifestyle (Group Fashion)', desc: 'A group fashion showcase featuring coordinated themes, creativity, and style synchronization.', min: 5, max: 20 },
   //{ id: 'mag gala', name: 'Magnitude Gala', group: 'Lifestyle', category: 'Lifestyle (Fashion Show)', desc: 'A glamorous fashion show where participants showcase their style, confidence, and stage presence.', min: 1, max: 1 },
   //{ id: 'frame-focus', name: 'Frame & Focus', group: 'Media & Production', category: 'Media & Production (Photography)', desc: 'A photography contest based on a given theme testing creativity and composition.', min: 1, max: 1 },
   //{ id: 'open-mic', name: 'Open Mic', group: 'Literary & Theatre', category: 'Literary & Theatre', desc: 'A platform for storytelling, poetry, and stand-up performances celebrating creativity and expression.', min: 1, max: 3 },
