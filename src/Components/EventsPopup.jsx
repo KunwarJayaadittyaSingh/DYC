@@ -5,11 +5,32 @@ import { REGISTRATIONS, POPUP, getStatus } from '../data/registrations'
 // ───────── EASY SETTINGS ─────────
 const INTERVAL_MS = 15000 // popup appears again this long after it was closed (15 seconds)
 const ONLY_EVENT = '/magnitude' // which event the popup is for (its path in registrations.js)
-const STOP_AFTER_REGISTER = true // true = once someone taps "Register", stop reminding them this visit
-const NO_POPUP_ON = '/magnitude/register' // never pop up on the registration page itself
+
+// How many times the popup may appear per person. 1 = only once, 3 = three times, 0 = unlimited
+const MAX_SHOWS = 3
+
+// How long the "already shown" memory lasts:
+//   'forever' = remembered on that device even after closing the browser
+//   'visit'   = forgotten when the tab/browser is closed (shows again next visit)
+const REMEMBER_FOR = 'forever'
+
+// true = once someone taps "Register", never remind them again (uses REMEMBER_FOR above)
+const STOP_AFTER_REGISTER = true
+
+// Change this text (e.g. 'v2') to make the popup appear again for everyone who already saw it
+const POPUP_VERSION = 'v1'
+
+// Never pop up on these pages (matches the page and anything under it)
+const NO_POPUP_ON = ['/magnitude/register', '/admin', '/judging']
+
+// Never pop up while someone is logged in as Admin / Judge.
+// Put the storage key(s) your login saves here (localStorage or sessionStorage).
+// If any of these keys has a value, the popup stays hidden everywhere on the site.
+const STAFF_LOGIN_KEYS = ['admin-auth', 'judge-auth']
 // ─────────────────────────────────
 
-const STOP_KEY = 'magnitude-popup-registered'
+const SHOWS_KEY = `magnitude-popup-shows-${POPUP_VERSION}`
+const STOP_KEY = `magnitude-popup-registered-${POPUP_VERSION}`
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -35,9 +56,34 @@ const getOpen = (now) =>
       getStatus(e, now) === 'open'
   ).sort((a, b) => new Date(a.closesAt || '2999-01-01') - new Date(b.closesAt || '2999-01-01'))
 
-const readStopped = () => {
+// ── storage helpers (all wrapped: storage can be blocked in private mode) ──
+const memory = () => (REMEMBER_FOR === 'forever' ? window.localStorage : window.sessionStorage)
+
+const readStored = (key) => {
   try {
-    return sessionStorage.getItem(STOP_KEY) === '1'
+    return memory().getItem(key)
+  } catch {
+    return null
+  }
+}
+
+const writeStored = (key, value) => {
+  try {
+    memory().setItem(key, value)
+  } catch {
+    /* storage blocked: the limit only lasts for this page load */
+  }
+}
+
+const readShows = () => Number(readStored(SHOWS_KEY)) || 0
+const readStopped = () => readStored(STOP_KEY) === '1'
+
+// True if an Admin or Judge is logged in (checks both storages)
+const isStaffLoggedIn = () => {
+  try {
+    return STAFF_LOGIN_KEYS.some(
+      (k) => window.localStorage.getItem(k) || window.sessionStorage.getItem(k)
+    )
   } catch {
     return false
   }
@@ -61,27 +107,37 @@ export default function EventsPopup() {
   const { pathname } = useLocation()
   const [visible, setVisible] = useState(false)
   const [stopped, setStopped] = useState(readStopped)
+  const [shows, setShows] = useState(readShows) // how many times it has appeared so far
   const [tick, setTick] = useState(0) // used to re-schedule when nothing was open yet
   const [now, setNow] = useState(() => new Date())
   const closeRef = useRef(null)
 
-  const blocked = pathname.startsWith(NO_POPUP_ON)
+  // Re-checked on every page change, so logging in on /admin hides it straight away
+  const staff = isStaffLoggedIn()
+  const blocked = staff || NO_POPUP_ON.some((p) => pathname.startsWith(p))
+  const limitReached = MAX_SHOWS > 0 && shows >= MAX_SHOWS
   const showing = visible && !blocked
 
   // Every INTERVAL_MS after the popup is closed (or after the page loads), show it again.
   useEffect(() => {
-    if (!POPUP.enabled || visible || stopped || blocked) return
+    if (!POPUP.enabled || visible || stopped || blocked || limitReached) return
     const t = setTimeout(() => {
       const current = new Date()
       if (getOpen(current).length) {
         setNow(current)
         setVisible(true)
+        // count this appearance and remember it
+        setShows((n) => {
+          const next = n + 1
+          writeStored(SHOWS_KEY, String(next))
+          return next
+        })
       } else {
         setTick((n) => n + 1) // Magnitude not open right now: check again in another interval
       }
     }, INTERVAL_MS)
     return () => clearTimeout(t)
-  }, [visible, stopped, blocked, tick])
+  }, [visible, stopped, blocked, limitReached, tick])
 
   // live countdown while visible
   useEffect(() => {
@@ -98,11 +154,7 @@ export default function EventsPopup() {
     setVisible(false)
     if (!STOP_AFTER_REGISTER) return
     setStopped(true)
-    try {
-      sessionStorage.setItem(STOP_KEY, '1')
-    } catch {
-      /* storage blocked: just stop for this page load */
-    }
+    writeStored(STOP_KEY, '1')
   }
 
   // Esc to close, lock scroll while open, focus the close button
